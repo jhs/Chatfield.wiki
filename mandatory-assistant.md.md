@@ -1,0 +1,2 @@
+- All programmers need an LLM and/or assistant
+- Soon the cost will be low, hardware and software will be commodity/OSS
