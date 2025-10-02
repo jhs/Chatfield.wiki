@@ -28,7 +28,7 @@ Notice, without a line of code we can already identify our cheapest LLM which is
 
 ## Re-use your evals for telemetry, monitoring, alerting
 
-Going to prod, your evals are by now extremely valuable and thorough, having incorporated learnings from development and testing, and being in CICD.
+Going to prod, your evals are by now extremely valuable and thorough, having incorporated learnings from development and testing, and being in CI/CD.
 
 *Use these great metrics to watch prod.*
 
@@ -40,4 +40,4 @@ Use your own evals in prod! Yes, many tools can help here. But they should augme
 
 ## Conclusion
 
-You can save short-term time and long-term risk by starting on prompts earlier than you might think.
+You can save time, cost, and risk by starting on prompts earlier than you might think.
