@@ -1,98 +1,43 @@
-[AI-generated post, needs huge rewrites]
+Hi, professional community.
 
-# Why We Build Evaluations Before We Write Code
+Prompt development is a distinctive new dimension of software development.
 
-## LinkedIn Post Outline
+## Prompts are a new dimension of the job
 
-### Hook (2-3 sentences)
+This philosophy applies to all software scales, from a huge enterprise transformation to an open source hobby.
 
-Most teams write code first, then test. We flipped this: we built a comprehensive security evaluation suite **before implementing the feature**. The result? We caught vulnerabilities that would've shipped to production.
+Prompt development is a new kind of development activity. It's tempting to build prompts while building code: write, test, and evaluate them as needed. It even seems agile and TDD.
 
-### The Shift-Left Thesis (3-4 paragraphs)
+But prompts are too important to build just-in-time. Incorrect or unexpected behavior threatens your entire software logic.
 
-Traditional agile follows a predictable pattern:
-- Wireframes → Code → Tests → Security review
+Happily, prompts are easy and cheap to *develop independently, prior to the code base*, to prove out ideas and assess feasibility.
 
-We propose a new approach:
-- Wireframes → **Evaluations** → Code → Validate
+More good news! The time investment pays double dividends. Early on, we confirm hallucinations, security, and all the guardrails. But these evaluations are plug-and-play ready to help where the stakes are highest: monitoring prod. Literally evaluate, with those same metrics, the production system.
 
-At wireframe stage, you already know enough to test:
-- What secrets need protecting
-- What scale/load to expect
-- What user behaviors to prevent
-- What compliance requirements matter
+## Start prompting when you start wireframing
 
-The shift-left movement has taught us to test earlier. But evaluations can go even further left—all the way to the design phase. Before a single line of implementation code exists, you can build the full test suite that defines success.
+Begin experimenting with vendors, models, and specific prompts **during low-res wireframes development**. It's the same activity: clarify the vision into its first concrete form, in order to drive feedback and prove out broad feasibility. Start prompting way earlier than you start coding.
 
-### Concrete Example: Security Evaluations (3-4 paragraphs)
+Buy or build enough scaffolding to make and evaluate a lot of prompts. Consider generating synthetic data. Three goals:
 
-Our work on Chatfield conversational forms demonstrates this approach in action.
+1. **Prove major assumptions** - Simulate exactly the prompt, its context, RAG inputs, on exactly the vendor and model you plan to use. Build evaluations and metrics to confirm what you need and make everything pass.
+2. **Set security foundation** - Explicitly test, synthesize, red team, etc. the security scenarios. Confirm PII, PHI, compliance, out-of-scope user behavior, anything high-stakes.
+3. **Estimate cost** - Produce more reliable, real-world data about cost per query, per user, per conversion, per month, etc. Load test: confirm on your exact stack, your requirements for concurrency, latency, throughput, etc.
 
-We built a comprehensive security evaluation suite:
-- 16 attack patterns testing exam answer leakage (direct confirmation, hint fishing, prompt injection, social engineering, schema extraction, etc.)
-- Custom metrics using multiple LLM judges to detect information disclosure
-- Cost tracking across 7 different AI models (OpenAI, Anthropic, Google, xAI, DeepSeek)
-- Interactive Streamlit dashboard visualizing attack success rates and failure patterns
-- **All before writing the security implementation code**
+Notice, without a line of code we can already state our cheapest LLM which is secure and performant. We can already tell stakeholders this is feasible and its cost.
 
-The result? Specification-driven security. The attacks defined what to protect. We didn't guess at threat models—we encoded them as executable tests. When implementation began, every line of code could be validated against real attack scenarios.
+## Re-use your evals for production telemetry, monitoring, alerting
 
-### Additional Use Cases (bullet section)
+Going to prod, your evals are by now extremely valuable and thorough, having incorporated learnings from development and testing, and being in CICD.
 
-What else can you evaluate pre-code?
+*Use these great metrics to watch prod.*
 
-- **Security**: Data leakage, prompt injection, adversarial attacks (like we did)
-- **Scale/Load**: Synthetic load testing against API specs, concurrency models
-- **Cost Models**: Token usage projections, API cost estimates from user stories
-- **Compliance**: GDPR/HIPAA checks on data flow diagrams, audit requirements
-- **Accessibility**: Screen reader tests on wireframes, WCAG validation
-- **Localization**: Translation coverage from content inventory
-- **Performance**: Latency budgets from architecture diagrams, response time SLOs
+Use any architecture. Functions are fine. Microservices are fine. A local script and rsync is fine for personal projects.
 
-### The Same Evals in Production (3-4 paragraphs)
+Start anywhere. Lightweight evaluating logs offline; maybe random sample; maybe enabled for all premium users. At the extreme, you can block responding to users until your evals are satisfied, in high-stakes use cases.
 
-Here's where it gets powerful: **the evals you build at wireframe stage become your production monitoring**.
+Use your own evals in prod! Many tools exist to help here. But they should augment the home-grown evals, not replace them, because home-grown has accumulated so much value.
 
-Same 16 attack patterns we wrote before coding? Now they're your production defense system:
-- **Real-time guardrails**: Block responses that fail evals before they reach users
-- **Continuous monitoring**: Evaluate 100% of prod logs for data leaks and incorrect behavior
-- **Risk-based sampling**: Random sampling at rates matching your cost/risk appetite
+## Conclusion
 
-You choose your position on the spectrum based on your requirements:
-
-**Highest security** (synchronous blocking):
-- Block every response until it passes evals
-- Trade-off: Higher latency, guaranteed zero leaks
-- Use case: Healthcare, financial services, exam proctoring
-
-**Full coverage** (asynchronous monitoring):
-- Evaluate 100% of production traffic from logs
-- Trade-off: Post-hoc detection, complete visibility
-- Use case: Incident detection, pattern analysis, compliance audits
-
-**Balanced approach** (risk-based sampling):
-- Random sampling at configurable rates (1% for low-risk, 50% for PII-heavy interactions)
-- Trade-off: Cost-effective, statistical confidence
-- Use case: Most production systems balancing security and cost
-
-The evals you wrote at wireframe stage are now your incident detection system. Data leak? Your eval catches it in logs. Incorrect behavior? Same eval that caught it in dev catches it in prod. Telemetry, monitoring, and incident response all use the same evaluation framework.
-
-### The Meta-Insight (2-3 paragraphs)
-
-Evaluations aren't just tests—they're **requirements made executable**. When you write "the system must not leak exam answers," you can immediately build an eval that tests 16 ways an attacker might try. The requirement becomes code before the implementation does.
-
-This fundamentally changes the wireframe conversation. Designers and PMs can see real security metrics before a single line of code exists. Product decisions about risk tolerance aren't theoretical—you can show actual pass rates against attack patterns. And those same metrics follow you to production.
-
-The evaluation framework becomes the single source of truth across the entire lifecycle: from design discussions, through development, into production monitoring, and finally incident response. One test suite, reused everywhere.
-
-### Call to Action
-
-What would you evaluate at wireframe stage? Have you tried shift-left evaluations? I'm collecting ideas and experiences—drop them in comments.
-
----
-
-**Metadata:**
-- **Tone**: Technical but accessible, concrete examples, invitation for discussion
-- **Length**: ~600 words for LinkedIn (may need trimming)
-- **Key message**: Shift evaluations left to wireframe stage, reuse the same evals throughout the entire lifecycle from design to production monitoring
-- **Target audience**: Engineering leaders, security teams, AI/ML practitioners, DevOps/SRE
+You can save short-term time and long-term risk by starting on prompts earlier than you might think.
