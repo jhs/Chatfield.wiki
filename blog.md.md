@@ -12,11 +12,11 @@ But prompts are too important to build just-in-time. Incorrect or unexpected beh
 
 Happily, prompts are easy and cheap to *develop independently, prior to the code base*, to prove out ideas and assess feasibility.
 
-More good news! The time investment pays double dividends. Early on, we confirm hallucinations, security, and all the guardrails. But these evaluations are plug-and-play ready to help where the stakes are highest: monitoring prod. Literally evaluate, with those same metrics, the production system.
+More good news! The time investment pays double dividends. Early on, we confirm behavior for hallucinations, security, guardrails. Now these evaluations are plug-and-play ready to help where the stakes are highest: monitoring prod. Literally evaluate, with the same metrics, the production system.
 
-## Start prompting when you start wireframing
+## Start prompting when you start wire-framing
 
-Begin experimenting with vendors, models, and specific prompts **during low-res wireframes development**. It's the same activity: clarify the vision into its first concrete form, in order to drive feedback and prove out broad feasibility. Start prompting way earlier than you start coding.
+Begin experimenting with vendors, models, and specific prompts **during low-res wire-frame development**. It's the same activity: clarify the vision into its first concrete form, in order to drive feedback and prove out broad feasibility. Start prompting way earlier than you start coding.
 
 Buy or build enough scaffolding to make and evaluate a lot of prompts. Consider generating synthetic data. Three goals:
 
@@ -24,9 +24,9 @@ Buy or build enough scaffolding to make and evaluate a lot of prompts. Consider 
 2. **Set security foundation** - Explicitly test, synthesize, red team, etc. the security scenarios. Confirm PII, PHI, compliance, out-of-scope user behavior, anything high-stakes.
 3. **Estimate cost** - Produce more reliable, real-world data about cost per query, per user, per conversion, per month, etc. Load test: confirm on your exact stack, your requirements for concurrency, latency, throughput, etc.
 
-Notice, without a line of code we can already state our cheapest LLM which is secure and performant. We can already tell stakeholders this is feasible and its cost.
+Notice, without a line of code we can already identify our cheapest LLM which is secure and performant. We can already tell stakeholders this is feasible and its cost.
 
-## Re-use your evals for production telemetry, monitoring, alerting
+## Re-use your evals for telemetry, monitoring, alerting
 
 Going to prod, your evals are by now extremely valuable and thorough, having incorporated learnings from development and testing, and being in CICD.
 
@@ -34,9 +34,9 @@ Going to prod, your evals are by now extremely valuable and thorough, having inc
 
 Use any architecture. Functions are fine. Microservices are fine. A local script and rsync is fine for personal projects.
 
-Start anywhere. Lightweight evaluating logs offline; maybe random sample; maybe enabled for all premium users. At the extreme, you can block responding to users until your evals are satisfied, in high-stakes use cases.
+Start anywhere. You can eval logs offline; you can take a random sample; you can be on high alert for all premium users or high-stakes use cases.
 
-Use your own evals in prod! Many tools exist to help here. But they should augment the home-grown evals, not replace them, because home-grown has accumulated so much value.
+Use your own evals in prod! Yes, many tools can help here. But they should augment the home-grown evals, not replace them. Home-grown has accumulated so much value.
 
 ## Conclusion
 
