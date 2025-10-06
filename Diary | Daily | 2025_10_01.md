@@ -2,14 +2,31 @@
 
 ## Summary
 
-The day focused on **browser bundling infrastructure** for the TypeScript implementation, creating a comprehensive **Rollup configuration** to package Chatfield for browser environments. The work aimed to make Chatfield **web-compatible** by addressing Node.js-specific dependencies and creating **browser-friendly examples**.
+Extensively reworked the **browser bundler** with new **Rollup configuration**, **Node.js stub files**, and **minimal HTML examples** for testing browser compatibility.
+
+The work focused on *browser compatibility*, *module bundling infrastructure*, and *dependency externalization* for the TypeScript/JavaScript implementation.
+
+[See these changes in GitHub](https://github.com/anthropics/Chatfield/compare/1893c74...27d0432)
+
+## Plan for Tomorrow
+
+- Resolve module resolution issues where ImportMap cannot resolve `@langchain/langgraph` in browser builds
+- Address circular dependency warnings appearing in rollup bundling process
+- Fix browser compatibility issues with `@langchain/langgraph/web` import and missing `interrupt()` function implementation
+- Configure LiteLLM endpoint for browser-based API calls to avoid exposing OPENAI_API_KEY in browser environments
+- Update Interviewer constructor to accept endpoint and apiKey parameters for browser usage
 
 ## Major Changes
 
-- **Browser bundling system**: Extensively enhanced the Rollup configuration to support browser builds, adding polyfills and Node.js stubs (node-stubs.js, langsmith-stub.js) to handle dependencies like crypto, fs, and path that aren't available in browsers, with separate configurations for different build targets
+* Reorganize rollup configuration to support bundled and lean build variants
+* Add browser stub files for Node.js modules (fs, path, langsmith)
+* Create minimal HTML examples for browser testing (minimal.html, basic-usage.html)
+* Remove obsolete run_real_api examples from TypeScript directory
+* Update package.json with new build scripts and peer dependencies configuration
+* Add rollup-plugin-polyfill-node dependency for browser compatibility
+* Configure dual ESM/UMD output formats with source maps
 
-- **Browser examples**: Created new HTML-based examples (minimal.html, basic-usage.html) demonstrating Chatfield usage in browser environments, providing standalone test cases for the browser bundle
+## Commits
 
-- **Package configuration**: Updated package.json with browser-specific configurations and dependencies, modified tsconfig.json for better compatibility, and restructured the build outputs to support multiple distribution formats
-
-- **Code cleanup**: Removed obsolete example files (run_real_api.ts, run_real_api_js.js) that were no longer needed, streamlining the example directory structure
+* First commit: **1893c74**
+* Final commit: **27d0432**
